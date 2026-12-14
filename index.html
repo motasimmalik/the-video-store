@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Video Store — Display Your Favorites</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- The whole page is one strip of film: black stock, sprocket holes
+       punched down both borders (drawn in CSS), and every section in
+       its own frame, separated by gold edge print. -->
+  <div class="page">
+
+    <!-- ===== Frame 01: header with cinema billboard tabs ===== -->
+    <header class="frame" id="top">
+      <div class="wordmark">
+        <span class="wordmark-star">&#9733;</span>
+        The Video Store
+        <span class="wordmark-star">&#9733;</span>
+      </div>
+      <p class="tagline">Find your favorite movies on DVD, Blu-ray &amp; 4K</p>
+
+      <!-- Tabs styled as cinema billboard signs: cream changeable-letter
+           boards in colored frames, ringed with marquee bulbs. -->
+      <nav class="billboards" aria-label="Site sections">
+        <a class="billboard billboard-purple" href="#search">Search</a>
+        <a class="billboard billboard-red" href="#result">Now Showing</a>
+        <a class="billboard billboard-teal" href="#retailers">Where to Buy</a>
+        <a class="billboard billboard-amber" href="#about">About</a>
+      </nav>
+
+      <div class="ticker" aria-hidden="true">
+        <span class="ticker-track">
+          DISPLAY YOUR FAVORITES &#9733; NOW ON DVD, BLU-RAY &amp; 4K &#9733;
+          DISPLAY YOUR FAVORITES &#9733; NOW ON DVD, BLU-RAY &amp; 4K &#9733;
+        </span>
+      </div>
+    </header>
+
+    <div class="edge-print" aria-hidden="true">&#9656; 01A &nbsp;&middot;&nbsp; THE VIDEO STORE SAFETY FILM</div>
+
+    <!-- ===== Frame 02: search ===== -->
+    <section class="frame search-frame" id="search">
+      <!-- Theatre curtains: slide open on a first visit to reveal the
+           search bar, then stay open on later visits (see script.js). -->
+      <div class="curtain curtain-left" aria-hidden="true"></div>
+      <div class="curtain curtain-right" aria-hidden="true"></div>
+
+      <div class="search-banner">
+        <h1>Display Your Favorites</h1>
+        <p>Type a movie title and we&rsquo;ll show you the poster, the
+           Rotten Tomatoes score, and where it&rsquo;s sold on disc.</p>
+
+        <form id="search-form">
+          <label class="visually-hidden" for="title-input">Movie title</label>
+          <input id="title-input" type="text" placeholder="Movie title, e.g. Ben-Hur"
+                 autocomplete="off" required>
+          <label class="visually-hidden" for="year-input">Year (optional)</label>
+          <input id="year-input" type="text" inputmode="numeric" maxlength="4"
+                 placeholder="Year" autocomplete="off">
+          <button id="search-button" type="submit">Search</button>
+        </form>
+        <p id="search-status" role="status"></p>
+      </div>
+    </section>
+
+    <div class="edge-print" aria-hidden="true">&#9656; 02A</div>
+
+    <!-- ===== Frame 03: the movie ===== -->
+    <section class="frame result-frame" id="result" hidden>
+      <div class="panel-header panel-header-teal">Now Showing</div>
+      <div class="result-body">
+        <div class="poster-frame">
+          <img id="poster" alt="">
+          <div id="poster-missing" hidden>No poster<br>available</div>
+        </div>
+        <div class="result-info">
+          <h2><span id="movie-title"></span> <span id="movie-year"></span></h2>
+          <p class="rating-line">
+            <span id="rt-badge" class="rt-badge"></span>
+            <span id="movie-meta"></span>
+          </p>
+          <p id="movie-plot"></p>
+          <p id="movie-credits" class="credits"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="edge-print" aria-hidden="true">&#9656; 03A</div>
+
+    <!-- ===== Frame 04: where to buy it ===== -->
+    <section class="frame retailers-frame" id="retailers" hidden>
+      <div class="panel-header panel-header-pink">Where to Buy It on Disc</div>
+
+      <div class="format-picker" role="group" aria-label="Choose a format">
+        <button type="button" class="format-button format-dvd" data-format="DVD">DVD</button>
+        <button type="button" class="format-button format-bluray" data-format="Blu-ray">Blu-ray</button>
+        <button type="button" class="format-button format-4k" data-format="4K">4K</button>
+      </div>
+
+      <p class="retailers-intro">
+        Each button opens that store&rsquo;s own search for
+        <strong id="retailers-query"></strong> in a new tab.
+      </p>
+
+      <!-- Retailer groups are built by script.js from the RETAILERS list. -->
+      <div id="retailer-groups"></div>
+
+      <p class="retailers-note">
+        Heads up: a store&rsquo;s search is a hint, not a filter &mdash; check
+        the format on the results page. Boutique labels (Criterion, Arrow,
+        Vinegar Syndrome, Kino Lorber) only list their own
+        releases, so an empty result there just means they never released it.
+      </p>
+    </section>
+
+    <div class="edge-print" aria-hidden="true">&#9656; 04A</div>
+
+    <!-- ===== Frame 05: end credits ===== -->
+    <footer class="frame footer-frame" id="about">
+      <p class="credits-title">The Video Store</p>
+      <p>Poster, rating, and plot data from the
+         <a href="https://www.omdbapi.com/" target="_blank" rel="noopener">OMDb API</a>.
+         Retailer buttons link to each store&rsquo;s own search results;
+         prices and stock live over there.</p>
+      <p class="end-of-reel">&#9733; End of Reel &#9733;</p>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,562 @@
+/* ============================================================
+   The Video Store — styles.css
+
+   The look: a genuinely ~20-year-old retro-2000s site. The page
+   is one strip of film — black stock with square, rounded-corner
+   sprocket holes down both borders, every section in its own
+   frame — over a deep-plum theatre-carpet background. Apple-style
+   Aqua gloss and colorful whimsy on top: sunset search banner,
+   cinema billboard tabs, teal and pink panel headers.
+   ============================================================ */
+
+/* ---------- Reset & page background ---------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 12px;
+  color: #2b1a33;
+  /* Deep-plum theatre carpet with gold, teal, and pink confetti.
+     Each radial-gradient is one confetti dot color, tiled at
+     different sizes and offsets so the pattern doesn't repeat
+     obviously. */
+  background-color: #2a1233;
+  background-image:
+    radial-gradient(circle, #e8b64c 1.6px, transparent 1.7px),
+    radial-gradient(circle, #2ec4b6 1.6px, transparent 1.7px),
+    radial-gradient(circle, #ef6aa5 1.6px, transparent 1.7px),
+    radial-gradient(circle, #f4e3c1 1.1px, transparent 1.2px);
+  background-size: 90px 90px, 130px 130px, 170px 170px, 60px 60px;
+  background-position: 0 0, 40px 70px, 90px 20px, 25px 45px;
+  padding: 24px 8px 40px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- The film strip ---------- */
+
+/* Fixed-width column of black film stock, like a 2005-era site
+   built for an 800px-wide monitor. The sprocket holes are two
+   repeating SVG tiles pinned to the left and right borders:
+   square holes with rounded corners, the way real 35mm
+   sprocket holes look. */
+.page {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  background: #111;
+  border: 2px solid #000;
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+  padding: 14px 44px 20px;
+}
+
+.page::before,
+.page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='34'%3E%3Crect x='5' y='7' width='16' height='20' rx='4' fill='%23f7f2e7'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+
+.page::before { left: 4px; }
+.page::after  { right: 4px; }
+
+/* Each section is one frame of film: a lit panel inside a black
+   border, slightly rounded like a projected frame. */
+.frame {
+  position: relative;
+  background: #fdf8ec;
+  border: 3px solid #000;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px rgba(232, 182, 76, 0.55);
+  padding: 18px 20px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+
+/* Gold edge print between frames, like the numbers printed
+   along the edge of real film stock. */
+.edge-print {
+  color: #e8b64c;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 3px 6px;
+  opacity: 0.85;
+}
+
+/* ---------- Header: wordmark, billboards, ticker ---------- */
+
+header.frame {
+  text-align: center;
+  background: linear-gradient(#fffdf4, #f7ecd2);
+}
+
+.wordmark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #4a1459;
+  text-shadow: 2px 2px 0 #e8b64c;
+}
+
+.wordmark-star {
+  color: #e8862e;
+  font-size: 26px;
+  vertical-align: middle;
+}
+
+.tagline {
+  margin-top: 4px;
+  font-style: italic;
+  color: #6b4a7a;
+}
+
+/* Tabs as cinema billboard signs: cream changeable-letter boards
+   in colored frames, with rows of marquee bulbs top and bottom.
+   The bulbs are two dotted radial-gradients; the chase animation
+   shifts them sideways so they appear to run around the sign. */
+.billboards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 16px 0 6px;
+}
+
+.billboard {
+  display: inline-block;
+  padding: 12px 16px;
+  background-color: #fff8e1;
+  background-image:
+    radial-gradient(circle, #ffd76a 2.2px, #b8860b 2.6px, transparent 3px),
+    radial-gradient(circle, #ffd76a 2.2px, #b8860b 2.6px, transparent 3px);
+  background-size: 14px 8px;
+  background-repeat: repeat-x;
+  background-position: 0 2px, 7px calc(100% - 2px);
+  border: 3px double currentColor;
+  border-radius: 8px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  animation: bulb-chase 1s steps(2) infinite;
+}
+
+.billboard:hover { filter: brightness(1.06); }
+.billboard:active { transform: translateY(2px); box-shadow: none; }
+
+.billboard-purple { color: #6a1b9a; }
+.billboard-red    { color: #c62828; }
+.billboard-teal   { color: #00838f; }
+.billboard-amber  { color: #e65100; }
+
+@keyframes bulb-chase {
+  50% { background-position: 7px 2px, 0 calc(100% - 2px); }
+}
+
+/* Scrolling ticker, a 2000s staple. The track holds the text
+   twice so the loop point is invisible. */
+.ticker {
+  margin-top: 14px;
+  background: #2a1233;
+  border: 2px inset #6b4a7a;
+  border-radius: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-block;
+  padding: 4px 0;
+  color: #ffd76a;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  animation: ticker-scroll 22s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---------- Search frame ---------- */
+
+.search-frame {
+  padding: 0;
+}
+
+/* Orange-to-purple sunset banner. The inside border is a row of
+   gold stars (an SVG tile repeated around all four edges). */
+.search-banner {
+  position: relative;
+  background: linear-gradient(180deg, #ff9a3c 0%, #ef6aa5 55%, #6a1b9a 100%);
+  padding: 34px 30px 30px;
+  text-align: center;
+  color: #fff;
+}
+
+.search-banner::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(255, 215, 106, 0.8);
+  border-radius: 14px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Ctext x='4' y='11' font-size='11' fill='%23ffd76a'%3E%E2%98%85%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Ctext x='4' y='11' font-size='11' fill='%23ffd76a'%3E%E2%98%85%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: top center, bottom center;
+  pointer-events: none;
+}
+
+.search-banner h1 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  text-shadow: 2px 2px 0 rgba(42, 18, 51, 0.55);
+}
+
+.search-banner p {
+  margin: 8px auto 18px;
+  max-width: 440px;
+  line-height: 1.6;
+  text-shadow: 1px 1px 0 rgba(42, 18, 51, 0.45);
+}
+
+#search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Aqua-gloss pill inputs and button, Apple circa 2001. */
+#search-form input {
+  font-family: Verdana, sans-serif;
+  font-size: 13px;
+  padding: 9px 14px;
+  border: 2px solid #4a1459;
+  border-radius: 999px;
+  background: linear-gradient(#ffffff, #e8f4ff);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+  outline: none;
+}
+
+#title-input { width: 300px; max-width: 100%; }
+#year-input  { width: 76px; text-align: center; }
+
+#search-form input:focus {
+  border-color: #ffd76a;
+  box-shadow: 0 0 0 3px rgba(255, 215, 106, 0.6);
+}
+
+#search-button {
+  font-family: Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff;
+  padding: 9px 26px;
+  border: 2px solid #4a1459;
+  border-radius: 999px;
+  background: linear-gradient(#b388ff 0%, #7b1fa2 48%, #6a1b9a 52%, #9c4dcc 100%);
+  box-shadow: 0 3px 0 rgba(42, 18, 51, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+#search-button:hover { filter: brightness(1.1); }
+#search-button:active { transform: translateY(2px); box-shadow: none; }
+#search-button:disabled { opacity: 0.6; cursor: wait; }
+
+#search-status {
+  min-height: 16px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+/* Theatre curtains. They start closed only when script.js adds
+   the .curtains-closed class (first visit), then slide open.
+   Without JavaScript they stay out of the way entirely. */
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  z-index: 2;
+  pointer-events: none;
+  /* Vertical folds: alternating dark and lit red stripes. */
+  background: repeating-linear-gradient(
+    90deg,
+    #6d0f1b 0 14px,
+    #a31621 14px 26px,
+    #d7263d 26px 34px,
+    #a31621 34px 44px
+  );
+  box-shadow: inset 0 -30px 40px rgba(0, 0, 0, 0.55);
+  transform: translateX(-105%);
+  transition: transform 1.6s ease-in-out;
+}
+
+.curtain-left  { left: 0;  border-right: 4px solid #e8b64c; }
+.curtain-right { right: 0; border-left: 4px solid #e8b64c; transform: translateX(105%); }
+
+.search-frame.curtains-closed .curtain-left,
+.search-frame.curtains-closed .curtain-right {
+  transform: translateX(0);
+  transition: none;
+}
+
+/* ---------- Panel headers ---------- */
+
+.panel-header {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 7px 14px;
+  margin: -18px -20px 16px;
+  border-bottom: 3px solid #000;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+.panel-header-teal { background: linear-gradient(#26c6da, #00838f); }
+.panel-header-pink { background: linear-gradient(#f48fb1, #d81b60); }
+
+/* ---------- Result: poster left, info right ---------- */
+
+.result-body {
+  display: flex;
+  gap: 20px;
+}
+
+/* The poster sits in its own little film frame. The real OMDb
+   poster is shown sharp — no pixelation on actual content. */
+.poster-frame {
+  flex: 0 0 190px;
+  background: #111;
+  border: 3px solid #000;
+  border-radius: 8px;
+  padding: 8px;
+  align-self: flex-start;
+}
+
+.poster-frame img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+
+#poster-missing {
+  color: #f7f2e7;
+  text-align: center;
+  padding: 60px 6px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.result-info { flex: 1; min-width: 0; }
+
+.result-info h2 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  color: #4a1459;
+}
+
+#movie-year { color: #8a6d9e; font-size: 18px; }
+
+.rating-line {
+  margin: 8px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Rotten Tomatoes score as a glossy badge. */
+.rt-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid #7f0000;
+  border-radius: 999px;
+  background: linear-gradient(#ff8a65, #d32f2f);
+  color: #fff;
+  font-weight: bold;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.rt-badge.rt-missing {
+  background: linear-gradient(#bdbdbd, #757575);
+  border-color: #424242;
+}
+
+#movie-meta { color: #6b4a7a; font-style: italic; }
+
+#movie-plot { line-height: 1.7; font-size: 13px; }
+
+.credits {
+  margin-top: 10px;
+  color: #6b4a7a;
+  line-height: 1.6;
+}
+
+/* ---------- Retailers ---------- */
+
+.format-picker {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* Color-coded format buttons: DVD red, Blu-ray teal, 4K amber.
+   The picked format gets a deep-plum outline. */
+.format-button {
+  font-family: Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  color: #fff;
+  padding: 8px 28px;
+  border: 2px solid rgba(0, 0, 0, 0.45);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+.format-dvd    { background: linear-gradient(#ef5350, #b71c1c); }
+.format-bluray { background: linear-gradient(#26c6da, #006064); }
+.format-4k     { background: linear-gradient(#ffb300, #e65100); }
+
+.format-button:hover { opacity: 0.85; }
+
+.format-button.picked {
+  opacity: 1;
+  outline: 3px solid #4a1459;
+  outline-offset: 2px;
+}
+
+.retailers-intro {
+  text-align: center;
+  margin-bottom: 14px;
+  color: #6b4a7a;
+}
+
+.retailer-group { margin-bottom: 14px; }
+
+.retailer-group h3 {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #4a1459;
+  border-bottom: 2px dotted #c9a8d8;
+  padding-bottom: 3px;
+  margin-bottom: 8px;
+}
+
+.retailer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Retailer links as beveled Aqua pills. */
+.retailer-button {
+  display: inline-block;
+  padding: 7px 16px;
+  background: linear-gradient(#ffffff, #d7ecff);
+  border: 2px outset #9fc7e8;
+  border-radius: 999px;
+  color: #14406b;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.retailer-button:hover { filter: brightness(1.05); }
+.retailer-button:active { border-style: inset; transform: translateY(1px); }
+
+.retailers-note {
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: #fff3cd;
+  border: 2px dashed #e8b64c;
+  border-radius: 8px;
+  line-height: 1.6;
+  color: #6b5410;
+}
+
+/* ---------- Footer: end credits ---------- */
+
+.footer-frame {
+  text-align: center;
+  background: linear-gradient(#2a1233, #1a0a21);
+  color: #d9c6e8;
+  line-height: 1.7;
+}
+
+.credits-title {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: #ffd76a;
+  margin-bottom: 6px;
+}
+
+.footer-frame a { color: #ffd76a; }
+
+.end-of-reel {
+  margin-top: 12px;
+  font-family: "Courier New", monospace;
+  letter-spacing: 3px;
+  color: #e8b64c;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+  body { padding: 12px 4px 28px; }
+
+  /* Narrower film stock, smaller sprocket holes. */
+  .page { padding: 10px 30px 16px; }
+  .page::before, .page::after { width: 18px; }
+  .page::before { left: 2px; }
+  .page::after  { right: 2px; }
+
+  .wordmark { font-size: 28px; }
+  .search-banner { padding: 28px 16px 24px; }
+  .search-banner h1 { font-size: 23px; }
+  #title-input { width: 100%; }
+
+  .result-body { gap: 14px; }
+  .poster-frame { flex-basis: 120px; }
+  .result-info h2 { font-size: 19px; }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .billboard, .ticker-track { animation: none; }
+  .curtain { transition: none; }
+}
